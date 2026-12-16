@@ -1,6 +1,8 @@
 class_name TextBox
 extends Control
 
+signal dialogue_finished
+
 @onready var name_label = $Panel/MarginContainer/VBoxContainer/NameLabel
 @onready var dialogue_text = $Panel/MarginContainer/VBoxContainer/DialogueText
 
@@ -32,6 +34,7 @@ func advance_dialogue() -> void:
 	current_line += 1
 
 	if current_line >= dialogue_lines.size():
+		dialogue_finished.emit()
 		visible = false
 		talking = false
 	else:

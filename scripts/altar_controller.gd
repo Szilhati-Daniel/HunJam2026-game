@@ -13,6 +13,8 @@ enum AltarState {
 @onready var animation_player = get_tree().current_scene.get_node("AnimationPlayer")
 @onready var text_box: TextBox = get_tree().current_scene.get_node("CanvasLayer/TextBox")
 
+var end_cutscene_talking = false
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	update_sprite()
@@ -48,25 +50,32 @@ func update_sprite():
 			$Sprites/face.visible = true
 
 func interact():
-	if FlagManager.has_candle and FlagManager.has_paint and FlagManager.has_rope:
-		$Interactable.hide_prompt()
-		$Interactable.disable()
-		animation_player.play("end_cutscene")
-	elif text_box.talking:
+	if text_box.talking:
 		text_box.advance_dialogue()
 	else:
 		var dialogue := get_dialogue()
+		$Interactable.hide_prompt()
 		text_box.change_dialogue_lines(dialogue)
 		text_box.start_dialogue()
-		
-	
+
+func end_cutscene():
+	$Interactable.hide_prompt()
+	$Interactable.disable()
+	animation_player.play("end_cutscene")
+
 func get_dialogue() -> Array[Array]:
 	if not FlagManager.has_candle:
 		return get_before_candle_dialogue()
 	elif not FlagManager.has_rope:
 		return get_before_rope_dialogue()
+	elif not FlagManager.has_paint:
+		return get_before_paint_dialogue()
 	else:
-		return [["", "You are still not ready."]]
+		end_cutscene_talking = true
+		return [
+			["", "You performed well collecting the esentials. My little bunnies finished the preparations, the festivities could start."],
+			["", "Would you care to step onto the circle over there? It would make our day."]
+		]
 	return [["debug", "This is a bug"]]
 
 func get_before_candle_dialogue() -> Array[Array]:
@@ -94,9 +103,41 @@ func get_before_rope_dialogue() -> Array[Array]:
 		FlagManager.altar_talk_flags["after_candle"] = true
 		return [
 			["", "Most don't make it this far. Rest before going south."],
-			["", "The tunnels provide little visibility. Prepare for the challenge!"]
+			["", "The tunnels provide little visibility. You better bring a candle along. You could attach a candle onto your staff."],
+			["", "Prepare for the challange!"]
+		]
+	if not FlagManager.altar_talk_flags["after_level2"]:
+		FlagManager.altar_talk_flags["after_level2"] = true
+		return [
+			["", "I see you still haven't got the ropes around. You should really hurry!"]
 		]
 	return [
 		["", "Hurry up, before dusk, you must acquire all."],
 		["", "Preparation takes time."]
 	]
+
+func get_before_paint_dialogue() -> Array[Array]:
+	if not FlagManager.altar_talk_flags["after_rope"]:
+		FlagManager.altar_talk_flags["after_rope"] = true
+		return [
+			["", "Magnificent, you have survived. Go hastily where the sun rises and acquire us some paint."],
+			["", "The forest is overrun by bunnies, ready your staff! I wish the best of luck!"]
+		]
+	if not FlagManager.altar_talk_flags["after_level3"]:
+		FlagManager.altar_talk_flags["after_level3"] = true
+		return [
+			["", "Be patient, the child will complete his mission soon."],
+			["", "..."],
+			["", "Why are you back here lacking? Go back to claim what I wish!"]
+		]
+	return [
+		["", "Hurry up, before dusk, you must acquire all."],
+		["", "Preparation takes time."]
+	]
+
+
+func _on_text_box_dialogue_finished() -> void:
+	$Interactable.show_prompt()
+	if end_cutscene_talking:
+		end_cutscene()
+		

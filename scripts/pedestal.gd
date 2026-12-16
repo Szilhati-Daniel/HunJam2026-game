@@ -6,7 +6,20 @@ extends Node3D
 
 @onready var animation_player = get_tree().current_scene.get_node("AnimationPlayer")
 
-		
+func _ready():
+	if item_name == "candle" and FlagManager.has_candle:
+		item.hide()
+		$Interactable.disable()
+		$Interactable.hide_prompt()
+	elif item_name == "rope" and FlagManager.has_rope:
+		item.hide()
+		$Interactable.disable()
+		$Interactable.hide_prompt()
+	elif item_name == "paint" and FlagManager.has_paint:
+		item.hide()
+		$Interactable.disable()
+		$Interactable.hide_prompt()
+
 func interact():
 	$Interactable.hide_prompt()
 	$Interactable.disable()

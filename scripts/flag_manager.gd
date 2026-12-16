@@ -13,7 +13,11 @@ var player_health: int = 100
 var altar_talk_flags := {
 	"welcome": false,
 	"after_level1": false,
-	"after_candle": false
+	"after_candle": false,
+	"after_level2": false,
+	"after_rope": false,
+	"after_level3": false,
+	"after_paint": false
 }
 
 func _ready():

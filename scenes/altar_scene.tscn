@@ -520,3 +520,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.250587, 0, 8.557695)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9568224, 0, -1.620285)
 
 [node name="EnterExitPlayer" parent="." unique_id=720029113 instance=ExtResource("26_ooqja")]
+
+[connection signal="dialogue_finished" from="CanvasLayer/TextBox" to="altar" method="_on_text_box_dialogue_finished"]
