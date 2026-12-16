@@ -508,7 +508,7 @@ _data = {
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_57qmd"]
 
-[node name="Player" type="CharacterBody3D" unique_id=752145659 groups=["player"]]
+[node name="Player" type="CharacterBody3D" unique_id=752145659 groups=["boinkable", "player"]]
 script = ExtResource("1_4flbx")
 
 [node name="HealthBar" parent="." unique_id=596134817 instance=ExtResource("2_g2jcq")]

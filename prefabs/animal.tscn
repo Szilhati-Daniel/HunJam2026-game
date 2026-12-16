@@ -700,7 +700,7 @@ _data = {
 &"init": SubResource("Animation_lryi0")
 }
 
-[node name="Animal" type="CharacterBody3D" unique_id=630367358]
+[node name="Animal" type="CharacterBody3D" unique_id=630367358 groups=["boinkable"]]
 script = ExtResource("1_fb3t6")
 reaction_distance = 15.0
 
