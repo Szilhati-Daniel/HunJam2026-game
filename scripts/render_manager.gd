@@ -1,3 +1,4 @@
+class_name BasicScene
 extends Node3D
 
 @export
@@ -9,6 +10,7 @@ var color_rect = $"CanvasLayer/ColorRect"
  #var camera: Camera3D = get_viewport().get_camera_3d()
 
 var can_start_flicker = true
+var loaded := false
 
 func _ready():
 	$AnimationPlayer.play("init_flicker")
@@ -50,3 +52,20 @@ func process_node(node: Node3D):
 			#sprite.alpha_cut = SpriteBase3D.ALPHA_CUT_OPAQUE_PREPASS
 		if (sprite is Node3D):
 			process_node(sprite)
+
+func play_exit(target: ExitTrigger) -> AnimationPlayer:
+	player.change_sprite(-target.get_enter_plus_vector())
+	player.can_input = false
+	var player_ap = player.get_node("AnimationPlayer")
+	var animation_name = "exit/" + target.Direction.find_key(target.exit_direction)
+	player_ap.play(animation_name)
+	return player_ap
+
+func play_enter(target: ExitTrigger) -> AnimationPlayer:
+	player.position = target.position + target.get_enter_plus_vector()
+	player.change_sprite(target.get_enter_plus_vector())
+	player.can_input = false
+	var player_ap = player.get_node("AnimationPlayer")
+	var animation_name = "enter/" + target.Direction.find_key(target.get_opposite_direction())
+	player_ap.play(animation_name)
+	return player_ap

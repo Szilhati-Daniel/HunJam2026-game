@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://desra8tb4p773"]
+
+[sub_resource type="Animation" id="Animation_bs7ov"]
+resource_name = "enter"
+length = 0.001
+
+[sub_resource type="Animation" id="Animation_ovalk"]
+resource_name = "exit"
+length = 0.001
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_w3nbg"]
+_data = {
+&"enter": SubResource("Animation_bs7ov"),
+&"exit": SubResource("Animation_ovalk")
+}
+
+[node name="EnterExitPlayer" type="AnimationPlayer" unique_id=720029113]
+libraries/ = SubResource("AnimationLibrary_w3nbg")

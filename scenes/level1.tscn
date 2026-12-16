@@ -17,6 +17,7 @@
 [ext_resource type="PackedScene" uid="uid://v4y3ogwd7mg7" path="res://prefabs/pedestal.tscn" id="13_gnai3"]
 [ext_resource type="PackedScene" uid="uid://ifncu6d54gsp" path="res://prefabs/trigger.tscn" id="15_dxn3v"]
 [ext_resource type="PackedScene" uid="uid://collv4k2p7eml" path="res://prefabs/animal.tscn" id="15_i8kv5"]
+[ext_resource type="PackedScene" uid="uid://desra8tb4p773" path="res://prefabs/EnterExitPlayer.tscn" id="18_mvsps"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ejswk"]
 shader = ExtResource("6_6sh32")
@@ -29,7 +30,7 @@ shader_parameter/invert = false
 size = Vector3(1, 2.890625, 14.49025)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yf5fn"]
-size = Vector3(1, 1, 21.457169)
+size = Vector3(1, 1, 16.842577)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_57qmd"]
 size = Vector3(23.68573, 1, 1)
@@ -83,8 +84,9 @@ _data = {
 &"item_flicker": SubResource("Animation_14jow")
 }
 
-[node name="level1" type="Node3D" unique_id=1308682315]
+[node name="level1" type="Node3D" unique_id=1308682315 node_paths=PackedStringArray("player")]
 script = ExtResource("1_bbk5w")
+player = NodePath("Player")
 
 [node name="Camera" parent="." unique_id=1052899663 node_paths=PackedStringArray("player") instance=ExtResource("2_dwgg1")]
 player = NodePath("../Player")
@@ -97,6 +99,7 @@ transform = Transform3D(27.58102, 0, 0, 0, 10, 0, 0, 0, 41.861763, 0, 0, 0)
 [node name="Player" parent="." unique_id=752145659 instance=ExtResource("3_ru4tf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.007088, 0, 6.9553547)
 movement_speed = 10.0
+can_move = false
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1835771992]
 transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
@@ -185,7 +188,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.418253, 0.9453125, -2.6943
 shape = SubResource("BoxShape3D_g4v7s")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="perimeter/CharacterBody3D" unique_id=481557545]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.505076, 0.43999243, 0.29398155)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.505076, 0.43999243, -2.0133142)
 shape = SubResource("BoxShape3D_yf5fn")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="perimeter/CharacterBody3D" unique_id=1652461292]
@@ -429,9 +432,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.460724, 0, -15.103923)
 
 [node name="toAltar" parent="." unique_id=2018339637 instance=ExtResource("15_dxn3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.610558, 0, 7.599757)
+target_pos_name = "toLevel1"
+to_scene = "uid://d38oiseso0r5s"
+exit_direction = 2
 
 [node name="Fence5" parent="." unique_id=228550357 instance=ExtResource("4_dwgg1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.880238, 0, 9.967426)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=546910147]
 libraries/ = SubResource("AnimationLibrary_mvsps")
+
+[node name="EnterExitPlayer" parent="." unique_id=720029113 instance=ExtResource("18_mvsps")]

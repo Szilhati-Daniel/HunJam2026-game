@@ -1,4 +1,4 @@
-extends Node3D
+extends BasicScene
 
 
 enum AltarState {
@@ -17,8 +17,6 @@ var player_position_from_scene: Dictionary[String, Vector3] = {
 }
 
 @export var load_from_level: String = "default"
-
-@onready var player = get_node("Player")
 
 @onready var throat_sound = $Sounds/AudioStreamPlayer
 

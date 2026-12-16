@@ -25,6 +25,7 @@
 [ext_resource type="Texture2D" uid="uid://b5n7o64cuf8uo" path="res://assets/graphics/testSprites/items/candle/candle.png" id="24_xfrg3"]
 [ext_resource type="Texture2D" uid="uid://7eoxii7h6lol" path="res://assets/graphics/testSprites/cave/sacrefice_decoration.png" id="25_c3nnj"]
 [ext_resource type="AudioStream" uid="uid://d020t4cn1tb74" path="res://sounds/!final_cutscene.mp3" id="25_ooqja"]
+[ext_resource type="PackedScene" uid="uid://desra8tb4p773" path="res://prefabs/EnterExitPlayer.tscn" id="26_ooqja"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fs4dc"]
 shader = ExtResource("8_5h1p3")
@@ -303,8 +304,9 @@ _data = {
 &"end_cutscene": SubResource("Animation_c3nnj")
 }
 
-[node name="altar_scene" type="Node3D" unique_id=399075566]
+[node name="altar_scene" type="Node3D" unique_id=399075566 node_paths=PackedStringArray("player")]
 script = ExtResource("1_xfrg3")
+player = NodePath("Player")
 
 [node name="altar" parent="." unique_id=1204404280 instance=ExtResource("12_8lpc5")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08710861, 0, -4.608044)
@@ -454,12 +456,21 @@ shape = SubResource("BoxShape3D_xrivr")
 
 [node name="toLevel1" parent="." unique_id=2018339637 instance=ExtResource("15_v35yo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.442573, 0, -2.2638865)
+target_pos_name = "toAltar"
+to_scene = "uid://c51q22cjsxu42"
+exit_direction = 3
 
 [node name="toLevel2" parent="." unique_id=2056591594 instance=ExtResource("15_v35yo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.2708721, 0, 9.978792)
+target_pos_name = "toAltar"
+to_scene = "uid://c2lnoc3im5i6t"
+exit_direction = 1
 
 [node name="toLevel3" parent="." unique_id=1126567623 instance=ExtResource("15_v35yo")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.778187, 0, -2.3389246)
+target_pos_name = "toAltar"
+to_scene = "uid://osi4phvvsy6v"
+exit_direction = 2
 
 [node name="Candles" type="Node3D" parent="." unique_id=1465427325]
 
@@ -507,3 +518,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.250587, 0, 8.557695)
 
 [node name="pointy rock2" parent="." unique_id=1639811943 instance=ExtResource("17_b8cub")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9568224, 0, -1.620285)
+
+[node name="EnterExitPlayer" parent="." unique_id=720029113 instance=ExtResource("26_ooqja")]

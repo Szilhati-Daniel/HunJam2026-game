@@ -12,6 +12,7 @@
 [ext_resource type="PackedScene" uid="uid://b4cejqpifqcui" path="res://prefabs/scenery.tscn" id="8_xa7n4"]
 [ext_resource type="Texture2D" uid="uid://c0dv0i7arjp3v" path="res://assets/graphics/testSprites/big_rock/wall.png" id="9_bo4dx"]
 [ext_resource type="Texture2D" uid="uid://j1atabpn604q" path="res://assets/graphics/testSprites/items/rope/rope.png" id="9_s4es8"]
+[ext_resource type="PackedScene" uid="uid://bqb1tvtppk1ua" path="res://prefabs/black_screen.tscn" id="10_63e4f"]
 [ext_resource type="PackedScene" uid="uid://bo8se43ums6fj" path="res://prefabs/very_big_rock.tscn" id="11_76toy"]
 [ext_resource type="PackedScene" uid="uid://dmg624a10pok7" path="res://prefabs/mushroom.tscn" id="12_56gwk"]
 [ext_resource type="PackedScene" uid="uid://khygwya4baqo" path="res://prefabs/mushrooms.tscn" id="13_ve5ok"]
@@ -21,6 +22,7 @@
 [ext_resource type="Texture2D" uid="uid://b6alwxys2dbiq" path="res://assets/graphics/testSprites/cave/cave.png" id="17_g8vcy"]
 [ext_resource type="PackedScene" uid="uid://collv4k2p7eml" path="res://prefabs/animal.tscn" id="18_cqal4"]
 [ext_resource type="PackedScene" uid="uid://ifncu6d54gsp" path="res://prefabs/trigger.tscn" id="19_o3sye"]
+[ext_resource type="PackedScene" uid="uid://desra8tb4p773" path="res://prefabs/EnterExitPlayer.tscn" id="23_y6lc1"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yqkch"]
 shader = ExtResource("6_hrcei")
@@ -147,6 +149,8 @@ bounds = Vector4(-9.5, 9.2, -4.9, 23)
 
 [node name="CanvasLayer" parent="." unique_id=830739654 instance=ExtResource("3_yqkch")]
 shader = SubResource("ShaderMaterial_yqkch")
+
+[node name="BlackScreen" parent="CanvasLayer" unique_id=775457774 instance=ExtResource("10_63e4f")]
 
 [node name="ground" parent="." unique_id=258324324 instance=ExtResource("1_d6fun")]
 transform = Transform3D(40, 0, 0, 0, 1, 0, 0, 0, 60, 1.1607356, 0, 28.978872)
@@ -325,6 +329,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.009237, 0, 9.61043)
 
 [node name="toAltar" parent="." unique_id=2018339637 instance=ExtResource("19_o3sye")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -2.8739974)
+target_pos_name = "toLevel2"
+to_scene = "uid://d38oiseso0r5s"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1016576441]
 libraries/ = SubResource("AnimationLibrary_y6lc1")
+
+[node name="EnterExitPlayer" parent="." unique_id=720029113 instance=ExtResource("23_y6lc1")]

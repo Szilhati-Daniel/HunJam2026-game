@@ -1,8 +1,11 @@
 [gd_scene format=3 uid="uid://ifncu6d54gsp"]
 
+[ext_resource type="Script" uid="uid://bp3aple61v7sg" path="res://scripts/trigger.gd" id="1_u4stq"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_g4v7s"]
 
 [node name="Trigger" type="Node3D" unique_id=2018339637]
+script = ExtResource("1_u4stq")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=620007594 groups=["trigger"]]
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 1, 0)

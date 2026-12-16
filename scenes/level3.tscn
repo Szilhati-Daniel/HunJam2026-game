@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://yj5dns15m5u0" path="res://shaders/postprocessing.gdshader" id="2_6lxtr"]
 [ext_resource type="PackedScene" uid="uid://cvfk2js6u40yc" path="res://prefabs/camera.tscn" id="3_b72m1"]
 [ext_resource type="PackedScene" uid="uid://ciwtxush3fuib" path="res://prefabs/player.tscn" id="4_5mhml"]
+[ext_resource type="PackedScene" uid="uid://bqb1tvtppk1ua" path="res://prefabs/black_screen.tscn" id="4_x008a"]
 [ext_resource type="PackedScene" uid="uid://vwfn42666ns4" path="res://prefabs/scene_geometry.tscn" id="5_rupth"]
 [ext_resource type="Script" uid="uid://bt7omhhaytxky" path="res://scripts/render_manager.gd" id="8_5mhml"]
 [ext_resource type="Script" uid="uid://eoui3obhryts" path="res://scripts/foliage_spawner.gd" id="8_6qt4k"]
@@ -20,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://umvxxj3f80uv" path="res://assets/graphics/testSprites/items/paint/paint.png" id="18_07lh1"]
 [ext_resource type="PackedScene" uid="uid://eoxpn8alaiw7" path="res://prefabs/interactable.tscn" id="19_6uuvf"]
 [ext_resource type="PackedScene" uid="uid://collv4k2p7eml" path="res://prefabs/animal.tscn" id="20_6uuvf"]
+[ext_resource type="PackedScene" uid="uid://desra8tb4p773" path="res://prefabs/EnterExitPlayer.tscn" id="22_atr84"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6qt4k"]
 shader = ExtResource("2_6lxtr")
@@ -98,16 +100,19 @@ _data = {
 &"periodic_flicker": SubResource("Animation_atr84")
 }
 
-[node name="level3" type="Node3D" unique_id=944084263]
+[node name="level3" type="Node3D" unique_id=944084263 node_paths=PackedStringArray("player")]
 script = ExtResource("8_5mhml")
+player = NodePath("Player")
 
 [node name="CanvasLayer" parent="." unique_id=830739654 instance=ExtResource("1_7uttt")]
 shader = SubResource("ShaderMaterial_6qt4k")
 
+[node name="BlackScreen" parent="CanvasLayer" unique_id=775457774 instance=ExtResource("4_x008a")]
+
 [node name="Camera" parent="." unique_id=1052899663 node_paths=PackedStringArray("player") instance=ExtResource("3_b72m1")]
 player = NodePath("../Player")
 have_bounds = true
-bounds = Vector4(9.4, 70, -30, 30)
+bounds = Vector4(0, 70, -30, 30)
 
 [node name="Player" parent="." unique_id=752145659 instance=ExtResource("4_5mhml")]
 movement_speed = 10.0
@@ -371,6 +376,9 @@ shape = SubResource("BoxShape3D_d0u6y")
 
 [node name="toAltar" parent="." unique_id=2018339637 instance=ExtResource("16_a114e")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.730589, 0, -0.3743658)
+target_pos_name = "toLevel3"
+to_scene = "uid://d38oiseso0r5s"
+exit_direction = 3
 
 [node name="pedestal2" type="Node3D" parent="." unique_id=177254655]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 68, 0, -8.3654)
@@ -425,3 +433,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 76.95267, 0, -29.323248)
 
 [node name="Animal10" parent="." unique_id=828363075 instance=ExtResource("20_6uuvf")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.469414, 0, -5.749012)
+
+[node name="EnterExitPlayer" parent="." unique_id=720029113 instance=ExtResource("22_atr84")]

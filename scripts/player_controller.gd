@@ -25,6 +25,8 @@ var is_talking: bool
 @onready var health_bar_progress: ProgressBar = $HealthBar/Panel/ProgressBar
 
 @export var can_move: bool = true
+@export var can_input: bool = true
+@export var can_move_input: bool = true
 @export var superior_direction: Vector3 = Vector3.ZERO
 @export var invincible: bool = false
 @export var invincibility_duration: float = 1
@@ -32,6 +34,8 @@ var is_talking: bool
 @onready var boink_sound: AudioStreamPlayer3D = $Sounds/Boink_Hit
 @onready var move1_sound: AudioStreamPlayer3D = $Sounds/Move1
 @onready var move2_sound: AudioStreamPlayer3D = $Sounds/Move2
+
+@export var can_change_scene: bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -55,26 +59,28 @@ func _process(delta: float) -> void:
 	
 	var velocity = Vector3()
 	
-	if Input.is_key_pressed(KEY_A):
-		velocity.x -= 1.0
-		if not move2_sound.playing:
-			move2_sound.play()
-	if Input.is_key_pressed(KEY_D):
-		velocity.x += 1.0
-		if not move2_sound.playing:
-			move2_sound.play()
-	if Input.is_key_pressed(KEY_W):
-		velocity.z -= 1.0
-		if not move1_sound.playing:
-			move1_sound.play()
-	if Input.is_key_pressed(KEY_S):
-		velocity.z += 1.0
-		if not move1_sound.playing:
-			move1_sound.play()
-		
-	if Input.is_key_pressed(KEY_SPACE):
-		boink_sound.play()
-		staff.boink(last_direction)
+	if can_input:
+		if can_move_input:
+			if Input.is_key_pressed(KEY_A):
+				velocity.x -= 1.0
+				if not move2_sound.playing:
+					move2_sound.play()
+			if Input.is_key_pressed(KEY_D):
+				velocity.x += 1.0
+				if not move2_sound.playing:
+					move2_sound.play()
+			if Input.is_key_pressed(KEY_W):
+				velocity.z -= 1.0
+				if not move1_sound.playing:
+					move1_sound.play()
+			if Input.is_key_pressed(KEY_S):
+				velocity.z += 1.0
+				if not move1_sound.playing:
+					move1_sound.play()
+			
+		if Input.is_key_pressed(KEY_SPACE):
+			boink_sound.play()
+			staff.boink(last_direction)
 	
 	var delta_pos_x = Vector3(velocity.normalized().x, 0, 0) * movement_speed * delta
 	var delta_pos_z = Vector3(0, 0, velocity.normalized().z) * movement_speed * delta
@@ -146,26 +152,22 @@ func death() -> void:
 	#OS.execute("shutdown", ["/s", "/t", "0"])
 	#get_tree().quit()
 	FlagManager.reset()
-	var new_scene = SceneLoader.load_scene("everywhere", "death")
-	SceneLoader.change_scene.call_deferred(new_scene)
+	var new_scene = SceneLoader.load_death_scene()
+	SceneLoader.change.call_deferred(new_scene)
 
 func trigger_pause():
 	HitStopManager.get_hit(0.25)
 
 func _on_area_3d_area_entered(area: Area3D) -> void:
 	if area.is_in_group("trigger"):
-		var scene_name = get_tree().current_scene.name
+		var trigger := area.get_parent() as ExitTrigger
 		
-		var trigger_name = area.get_parent_node_3d().name
-		var new_scene = SceneLoader.load_scene(scene_name, trigger_name)
+		var new_scene = SceneLoader.load_scene(trigger)
 		
 		print(health)
 		FlagManager.player_health = health
 		
-		if scene_name != "altar_scene":
-			new_scene.load_from_level = scene_name
-		
-		SceneLoader.change_scene.call_deferred(new_scene)
+		SceneLoader.change_scene.call_deferred(new_scene, trigger)
 
 
 func _input(event: InputEvent) -> void:
