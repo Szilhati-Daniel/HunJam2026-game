@@ -11,6 +11,8 @@ var target_rotation : float = 0.0
 var can_attack : bool = true
 var can_damage : bool = false
 
+@onready var player = get_parent()
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	pass
@@ -58,5 +60,6 @@ func _on_body_entered(body: Node3D) -> void:
 		end_attack()
 		if body.has_method("damaged_by_player"):
 			body.damaged_by_player(damage)
+			body.apply_knockback(player.global_position)
 		if body.has_method("get_boinked"):
 			body.get_boinked()

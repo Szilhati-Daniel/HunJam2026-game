@@ -42,6 +42,11 @@ var can_attack : bool = true
 
 @onready var attack_sound: AudioStreamPlayer3D = $Sounds/Attack
 
+@export var knockback_strength : float = 12.0
+@export var knockback_duration : float = 0.15
+var knockback : Vector3 = Vector3.ZERO
+var knockback_timer : float = 0.0
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	$AnimationPlayer.play("init")
@@ -51,6 +56,12 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
+	if knockback_timer > 0.0:
+		knockback_timer -= delta
+		velocity = knockback
+		move_and_slide()
+		return
+	
 	var distance = self.global_position.distance_to(
 		player.global_position
 	)
@@ -83,6 +94,12 @@ func _physics_process(delta: float) -> void:
 	if can_move:
 		change_sprite(velocity)
 		move_and_slide()
+
+func apply_knockback(from_position : Vector3) -> void:
+	var direction := global_position - from_position
+	direction.y = 0.0
+	knockback = direction.normalized() * knockback_strength
+	knockback_timer = knockback_duration
 
 func find_player() -> void:
 	var main = get_tree().current_scene

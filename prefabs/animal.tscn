@@ -718,11 +718,11 @@ shape = SubResource("CylinderShape3D_iwpo4")
 
 [node name="Facing_Towards" type="Sprite3D" parent="Sprites" unique_id=88175338]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.035, 0.476, 0)
-visible = false
 texture = ExtResource("2_fb3t6")
 
 [node name="Facing_Away" type="Sprite3D" parent="Sprites" unique_id=389771193]
 transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0.035, 0.841, 0)
+visible = false
 texture = ExtResource("3_vd578")
 
 [node name="Facing_Right" type="Sprite3D" parent="Sprites" unique_id=2056815498]
