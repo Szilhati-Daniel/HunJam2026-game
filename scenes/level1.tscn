@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://cyewqiw2ghwgd" path="res://scripts/pedestal.gd" id="9_dxn3v"]
 [ext_resource type="PackedScene" uid="uid://ewd4a2hdbtk7" path="res://prefabs/oak_tree.tscn" id="10_d3jkd"]
 [ext_resource type="Texture2D" uid="uid://b5n7o64cuf8uo" path="res://assets/graphics/testSprites/items/candle/candle.png" id="11_14jow"]
+[ext_resource type="PackedScene" uid="uid://bqb1tvtppk1ua" path="res://prefabs/black_screen.tscn" id="11_mvsps"]
 [ext_resource type="PackedScene" uid="uid://bq1mpoq7bqyfp" path="res://prefabs/grass.tscn" id="13_f31uk"]
 [ext_resource type="PackedScene" uid="uid://v4y3ogwd7mg7" path="res://prefabs/pedestal.tscn" id="13_gnai3"]
 [ext_resource type="PackedScene" uid="uid://ifncu6d54gsp" path="res://prefabs/trigger.tscn" id="15_dxn3v"]
@@ -88,7 +89,7 @@ script = ExtResource("1_bbk5w")
 [node name="Camera" parent="." unique_id=1052899663 node_paths=PackedStringArray("player") instance=ExtResource("2_dwgg1")]
 player = NodePath("../Player")
 have_bounds = true
-bounds = Vector4(-5, 3.5, -14, 10)
+bounds = Vector4(-10, 8.5, -19, 15)
 
 [node name="CharacterBody3D" parent="." unique_id=258324324 instance=ExtResource("1_m7ahb")]
 transform = Transform3D(27.58102, 0, 0, 0, 10, 0, 0, 0, 41.861763, 0, 0, 0)
@@ -123,6 +124,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.556, 0)
 
 [node name="CanvasLayer" parent="." unique_id=830739654 instance=ExtResource("5_ru4tf")]
 shader = SubResource("ShaderMaterial_ejswk")
+
+[node name="BlackScreen" parent="CanvasLayer" unique_id=775457774 instance=ExtResource("11_mvsps")]
+visible = false
 
 [node name="perimeter" type="Node3D" parent="." unique_id=1653596271]
 

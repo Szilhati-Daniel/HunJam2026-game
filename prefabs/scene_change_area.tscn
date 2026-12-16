@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dg25ttvs3blva"]
+
+[ext_resource type="Script" uid="uid://dy73m4f880uoj" path="res://scripts/scene_change_area.gd" id="1_ux4mh"]
+
+[node name="SceneChangeArea" type="Area3D" unique_id=641556777]
+script = ExtResource("1_ux4mh")

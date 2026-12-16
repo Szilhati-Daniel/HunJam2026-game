@@ -7,7 +7,7 @@ func _on_exit_button_pressed() -> void:
 
 func _on_play_button_pressed() -> void:
 	var altar_scene = preload("res://scenes/altar_scene.tscn").instantiate()
-	get_tree().change_scene_to_node(altar_scene)
+	await get_tree().change_scene_to_node(altar_scene)
 	
 func _on_play_button_mouse_entered() -> void:
 	menu_sound.volume_db = -8.0

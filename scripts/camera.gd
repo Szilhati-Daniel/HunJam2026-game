@@ -58,8 +58,9 @@ func _process(delta: float) -> void:
 		current_center += diff * factor
 	
 	if have_bounds:
-		current_center.x = clamp(current_center.x, bounds.x, bounds.y)
-		current_center.z = clamp(current_center.z, bounds.z, bounds.w)
+		
+		current_center.x = clamp(current_center.x, bounds.x + $Camera3D.size / 2, bounds.y - $Camera3D.size / 2)
+		current_center.z = clamp(current_center.z, bounds.z + $Camera3D.size / 2, bounds.w - $Camera3D.size / 2)
 	
 	camera.look_at_from_position(current_center + offset * 4, current_center)
 	

@@ -38,4 +38,29 @@ func load_scene(scene_name: String, trigger_name: String) -> Node:
 	return new_scene
 	
 func change_scene(new_scene: Node):
-	await get_tree().change_scene_to_node(new_scene)
+	var black_screen := get_black_screen(get_tree().current_scene)
+	await show_black_screen(black_screen)
+	
+	get_tree().change_scene_to_node(new_scene)
+	await get_tree().scene_changed
+	
+	black_screen = get_black_screen(new_scene)
+	black_screen.visible = true
+	await get_tree().create_timer(0.1).timeout
+	await hide_black_screen(black_screen)
+
+
+func get_black_screen(scene: Node) -> ColorRect:
+	return scene.get_node("CanvasLayer/BlackScreen")
+
+func show_black_screen(black_screen: ColorRect):
+	black_screen.visible = true
+	var animation_player := black_screen.get_node("AnimationPlayer")
+	animation_player.play("fade_in")
+	await animation_player.animation_finished
+
+func hide_black_screen(black_screen: ColorRect):
+	var animation_player := black_screen.get_node("AnimationPlayer")
+	animation_player.play("fade_out")
+	await animation_player.animation_finished
+	black_screen.visible = false

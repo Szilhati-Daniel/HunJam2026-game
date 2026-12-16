@@ -107,7 +107,7 @@ shader = SubResource("ShaderMaterial_6qt4k")
 [node name="Camera" parent="." unique_id=1052899663 node_paths=PackedStringArray("player") instance=ExtResource("3_b72m1")]
 player = NodePath("../Player")
 have_bounds = true
-bounds = Vector4(4.4, 65, -25, 25)
+bounds = Vector4(9.4, 70, -30, 30)
 
 [node name="Player" parent="." unique_id=752145659 instance=ExtResource("4_5mhml")]
 movement_speed = 10.0

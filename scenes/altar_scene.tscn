@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://ciwtxush3fuib" path="res://prefabs/player.tscn" id="4_v35yo"]
 [ext_resource type="PackedScene" uid="uid://d37dkjjugakgj" path="res://prefabs/postprocessing.tscn" id="7_8olkb"]
 [ext_resource type="Shader" uid="uid://yj5dns15m5u0" path="res://shaders/postprocessing.gdshader" id="8_5h1p3"]
+[ext_resource type="PackedScene" uid="uid://bqb1tvtppk1ua" path="res://prefabs/black_screen.tscn" id="10_c3nnj"]
 [ext_resource type="Texture2D" uid="uid://bl4uw37f0jg4a" path="res://assets/graphics/testSprites/bush/bush.png" id="11_b8cub"]
 [ext_resource type="PackedScene" uid="uid://catas0elpp3ra" path="res://prefabs/altar.tscn" id="12_8lpc5"]
 [ext_resource type="PackedScene" uid="uid://dvnkgqgu2wtm6" path="res://prefabs/text_box.tscn" id="12_786bs"]
@@ -321,7 +322,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.09717131, 7.594944, 0)
 [node name="Camera" parent="." unique_id=1052899663 node_paths=PackedStringArray("player", "camera_focus_points") instance=ExtResource("2_gje6g")]
 player = NodePath("../Player")
 have_bounds = true
-bounds = Vector4(-3, 4, -1, 5)
+bounds = Vector4(-8, 9, -6, 10)
 camera_focus_points = [NodePath("../camera focus"), null]
 
 [node name="Floor" parent="." unique_id=258324324 instance=ExtResource("3_ru16j")]
@@ -338,6 +339,9 @@ movement_speed = 10.0
 shader = SubResource("ShaderMaterial_fs4dc")
 
 [node name="TextBox" parent="CanvasLayer" unique_id=191808093 instance=ExtResource("12_786bs")]
+visible = false
+
+[node name="BlackScreen" parent="CanvasLayer" unique_id=775457774 instance=ExtResource("10_c3nnj")]
 visible = false
 
 [node name="Scenery" type="Node3D" parent="." unique_id=1295124109]

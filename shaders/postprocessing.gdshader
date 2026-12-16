@@ -12,7 +12,8 @@ uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_n
 float calculateBrightness(vec4 colour) {
 	// https://stackoverflow.com/a/596243
 	float brightness = 0.2126 * colour.r + 0.7152 * colour.g + 0.0722 * colour.b;
-	return float(brightness > treshold);
+	//return float(brightness > treshold);
+	return brightness;
 }
 
 void fragment() {

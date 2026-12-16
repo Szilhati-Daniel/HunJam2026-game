@@ -143,7 +143,7 @@ transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70
 [node name="Camera" parent="." unique_id=1052899663 node_paths=PackedStringArray("player") instance=ExtResource("2_alqfr")]
 player = NodePath("../Player")
 have_bounds = true
-bounds = Vector4(-4.5, 4.2, 0.1, 18)
+bounds = Vector4(-9.5, 9.2, -4.9, 23)
 
 [node name="CanvasLayer" parent="." unique_id=830739654 instance=ExtResource("3_yqkch")]
 shader = SubResource("ShaderMaterial_yqkch")
