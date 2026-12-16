@@ -112,6 +112,7 @@ _data = {
 [node name="level2" type="Node3D" unique_id=488317995 node_paths=PackedStringArray("player")]
 script = ExtResource("1_hrcei")
 player = NodePath("Player")
+on_enter_flag = "entered_level2"
 
 [node name="pedestal" type="Node3D" parent="." unique_id=2089944145]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 0, 20.5)

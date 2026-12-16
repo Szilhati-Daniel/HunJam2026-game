@@ -171,9 +171,10 @@ func _on_area_3d_area_entered(area: Area3D) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if event is InputEventKey and event.pressed and not event.echo:
-		if event.keycode == KEY_E:
-			interact()
+	if can_input:
+		if event is InputEventKey and event.pressed and not event.echo:
+			if event.keycode == KEY_E:
+				interact()
 
 func interact():
 	if nearby_interactable == null:

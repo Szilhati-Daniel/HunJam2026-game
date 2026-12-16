@@ -87,6 +87,7 @@ _data = {
 [node name="level1" type="Node3D" unique_id=1308682315 node_paths=PackedStringArray("player")]
 script = ExtResource("1_bbk5w")
 player = NodePath("Player")
+on_enter_flag = "entered_level1"
 
 [node name="Camera" parent="." unique_id=1052899663 node_paths=PackedStringArray("player") instance=ExtResource("2_dwgg1")]
 player = NodePath("../Player")

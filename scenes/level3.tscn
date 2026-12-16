@@ -103,6 +103,7 @@ _data = {
 [node name="level3" type="Node3D" unique_id=944084263 node_paths=PackedStringArray("player")]
 script = ExtResource("8_5mhml")
 player = NodePath("Player")
+on_enter_flag = "entered_level3"
 
 [node name="CanvasLayer" parent="." unique_id=830739654 instance=ExtResource("1_7uttt")]
 shader = SubResource("ShaderMaterial_6qt4k")

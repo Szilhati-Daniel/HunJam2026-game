@@ -12,6 +12,8 @@ var color_rect = $"CanvasLayer/ColorRect"
 var can_start_flicker = true
 var loaded := false
 
+@export var on_enter_flag := ""
+
 func _ready():
 	$AnimationPlayer.play("init_flicker")
 
@@ -62,6 +64,8 @@ func play_exit(target: ExitTrigger) -> AnimationPlayer:
 	return player_ap
 
 func play_enter(target: ExitTrigger) -> AnimationPlayer:
+	FlagManager.set(on_enter_flag, true)
+	
 	player.position = target.position + target.get_enter_plus_vector()
 	player.change_sprite(target.get_enter_plus_vector())
 	player.can_input = false
